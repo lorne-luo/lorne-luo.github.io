@@ -1,35 +1,47 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | escape }} — Lorne Luo</title>
+  <meta name="description" content="{{ page.description | strip_html | truncate: 160 | escape }}">
+  <link rel="canonical" href="https://cv.luotao.net{{ page.url }}">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="stylesheet" href="{{ '/assets/showcase.css' | relative_url }}">
+</head>
+<body>
+  <header class="sc-bar">
+    <div class="sc-container sc-bar__inner">
+      <a class="sc-btn" href="/">
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.75 8h-9.5"/><path d="M7.25 4 3.25 8l4 4"/>
+        </svg>
+        <span>Back to CV</span>
+      </a>
+      <a class="sc-btn" href="mailto:dev@luotao.net">dev@luotao.net</a>
+    </div>
+  </header>
 
-{%- include head.html -%}
+  <main>
+    <div class="sc-container">
+      <header class="sc-hero">
+        <h1>{{ page.title | escape }}</h1>
+        {% if page.description %}
+          <div class="sc-hero__desc">{{ page.description }}</div>
+        {% endif %}
+      </header>
 
-<body class="{% if site.darkmode == true and site.darkmode != 'never' %}dark{% endif %}">
-
-  {%- include header.html -%}
-
-  <main class="page-content" aria-label="Content">
-    <div class="wrapper">
-      <div class="container intro-container">
-        <h3 id="about-me" style="text-align:center;font-size:50px"><b>{{ page.title | escape }}</b></h3>
-        <div class="row clearfix">
-          <h5>
-            {{ page.description }}
-          </h5>
-        </div>
-        <br/>
-        
-        <div class="row clearfix">
-            {% include section-showcase.html content=page.items %}
-        </div>
-        
-      </div>
+      <section class="sc-list" aria-label="Showcase details">
+        {% include section-showcase.html content=page.items %}
+      </section>
     </div>
   </main>
 
-  {%- include footer.html -%}
-  {% if site.darkmode == false %}
-    <script src="{{ '/assets/js/index.js' | relative_url }}"></script>
-  {% endif %}
+  <footer class="sc-footer">
+    <div class="sc-container sc-footer__inner">
+      <span>Lorne Luo · Data ETL Specialist</span>
+      <a class="sc-btn" href="/">Return to Overview</a>
+    </div>
+  </footer>
 </body>
-
 </html>
