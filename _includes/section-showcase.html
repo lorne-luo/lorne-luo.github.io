@@ -1,13 +1,12 @@
 {% for item in include.content %}
-<article class="sc-card">
-  <div class="sc-card__media">
-    <img src="{{ item.image }}" alt="{{ item.title | escape }}" loading="lazy">
+<div class="row clearfix showcase-item">
+  <div class="col-md-8">
+      <img class="image" src="{{ item.image }}">
   </div>
-  <div class="sc-card__body">
-    <h2>{{ item.title | escape }}</h2>
-    <div class="sc-card__content">
-      {{ item.description | markdownify }}
-    </div>
+  <div class="col-md-4 description">
+    <h1 class="center title">{{ item.title }}</h1>
+    {{ item.description }}
   </div>
-</article>
+</div>
+<br/>
 {% endfor %}
